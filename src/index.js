@@ -7,12 +7,14 @@ dotenv.config(
 const PORT = process.env.PORT || 3000;
 console.log(PORT);
 
+const TOKEN = process.env.VERIFY_TOKEN;
+
 app.get('/webhooks/instagram', (req, res) => {
   const mode = req.query['hub.mode'];
   const token = req.query['hub.verify_token'];
   const challenge = req.query['hub.challenge'];
   
-  if (mode === 'subscribe' && token === 'mySecretVerifyToken123') {
+  if (mode === 'subscribe' && token === VERIFY_TOKEN) {
     res.status(200).send(challenge);
   } else {
     res.sendStatus(403);
